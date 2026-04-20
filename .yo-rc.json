@@ -1,0 +1,18 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "AssistaCrise",
+    "buildTool": "maven",
+    "clientFramework": "angular",
+    "devDatabaseType": "h2Disk",
+    "entities": ["Crise", "Demande", "Offre", "Information"],
+    "jhipsterVersion": "9.0.0",
+    "jwtSecretKey": "YWEzMjcyNmVhYjYzNTg5ZjExMTk4MGRjMGVkMDExMDY1NTI4NDE1MDc0NjVmMWJiYTY1NDY3NDE0YWU1MjJmY2FjODcxMGViZGIxOTk3NzhkNzM4MTUwOWIzYzYxYzFlOTYzYTFmOTNkN2NmMGI2YzllZDQ4YzVkZDVhMDNmMjI=",
+    "languages": ["en"],
+    "lastLiquibaseTimestamp": 1776605393000,
+    "nativeLanguage": "en",
+    "packageName": "fr.polytech.assistacrise",
+    "prodDatabaseType": "postgresql"
+  }
+}
