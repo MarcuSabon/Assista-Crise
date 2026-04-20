@@ -1,0 +1,66 @@
+application {
+  config {
+    baseName AssistaCrise,
+    applicationType monolith,
+    packageName fr.polytech.assistacrise,
+    authenticationType jwt,
+    prodDatabaseType postgresql,
+    devDatabaseType h2Disk,
+    clientFramework angular,
+    buildTool maven
+  }
+  entities *
+  // On place les options directement dans le bloc application pour plus de sécurité
+  paginate Demande, Offre, Information with pagination
+  service * with serviceImpl
+}
+
+entity Crise {
+    nom String required minlength(3),
+    description TextBlob,
+    dateDebut ZonedDateTime required,
+    dateFin ZonedDateTime,
+    estCloturee Boolean
+}
+
+entity Demande {
+    titre String required,
+    description TextBlob required,
+    latitude Double required,
+    longitude Double required,
+    datePublication ZonedDateTime,
+    status StatusAnnonce
+}
+
+entity Offre {
+    titre String required,
+    description TextBlob required,
+    quantiteOuCapacite String,
+    latitude Double required,
+    longitude Double required,
+    datePublication ZonedDateTime,
+    status StatusAnnonce
+}
+
+entity Information {
+    titre String required,
+    contenu TextBlob required,
+    dateSaisie ZonedDateTime
+}
+
+enum StatusAnnonce {
+    OUVERTE, EN_COURS, RESOLUE, FERMEE
+}
+
+relationship ManyToOne {
+    Demande{auteur(login)} to User with builtInEntity,
+    Offre{auteur(login)} to User with builtInEntity,
+    Information{auteur(login)} to User with builtInEntity,
+    Demande{crise(nom)} to Crise,
+    Offre{crise(nom)} to Crise,
+    Information{crise(nom)} to Crise
+}
+
+relationship ManyToMany {
+    Crise{sinistre(login)} to User{crisePortee} with builtInEntity
+}
